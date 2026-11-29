@@ -281,12 +281,11 @@ A_bits = pn();
 A = 2*A_bits - 1;            
 sync_symbol = [A; A; -A; -A];
 
-N_symb = NumOfdmSymbols;
 AllDelay = 0:MaxDelay;
 Metric_avg = zeros(length(AllDelay), 1);  
 
 for r = 1:N_realizations_minn
-    % Генерация информационных данных 
+    % Генерация информационных данных (новая для каждой реализации)
     data_bits = randi([0 1], nDataSymbols*kDataBits, N_symb);
     mod_data = qammod(data_bits, M_data,'InputType','bit','UnitAveragePower',true);
     pilot_bits = randi([0 1], nPilots*kPilotBits, N_symb);
@@ -434,7 +433,7 @@ for i_eq = 1:length(eq_cases)
             N_total = (Nfft+CP)*NumOfdmSymbols;
             % Проверка границ массива
             if payload_start + N_total - 1 > length(rx_signal)
-                continue;  % Пропускаем реализацию, если данных не хватает
+                continue;  
             end
 
             % Извлечение полезного сигнала
