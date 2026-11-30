@@ -33,7 +33,7 @@ Es = mean(abs(qammod(0:M-1, M)).^2)/N_fft;
 % 4 - количество последовательностей SLM
 % 5 - количество блоков PTS
 
-Research = 5;
+Research = 1;
 
 switch Research
     case 1
@@ -189,9 +189,9 @@ if Research == 2 || Research == 3
     for n = 1:length(EbN0_dB)
 
         EbN0 = 10^(EbN0_dB(n)/10);
-        noisePower = mean(abs(qammod(0:M-1,M)).^2)/(log2(M)*EbN0);
-
-        noise = sqrt(noisePower/2)*(randn(size(tx_original))+1j*randn(size(tx_original)));
+        noisePower_freq = mean(abs(qammod(0:M-1,M)).^2)/(log2(M)*EbN0);
+        noisePower_time = noisePower_freq / N_fft;  
+        noise = sqrt(noisePower_time/2)*(randn(size(tx_original))+1j*randn(size(tx_original)));
 
         % Исходный OFDM
         rx = tx_original + noise;
